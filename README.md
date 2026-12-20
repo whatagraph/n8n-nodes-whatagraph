@@ -1,0 +1,44 @@
+# n8n-nodes-whatagraph
+
+Read marketing data from [Whatagraph](https://whatagraph.com) in your n8n workflows: Google Ads, Meta Ads, GA4, LinkedIn Ads, Search Console and every other source connected to your Whatagraph team.
+
+The node uses the [Whatagraph Pull API](https://api.whatagraph.com/pull-api). It only reads data.
+
+## Install
+
+In n8n, open **Settings > Community nodes**, choose **Install**, and enter `n8n-nodes-whatagraph`.
+
+## Credentials
+
+1. In Whatagraph, open **Settings > API tokens** and create a token with the **Read sources** scope.
+2. In n8n, add a **Whatagraph API** credential and paste the token. Leave the base URL as it is.
+
+A token reads what you can see in your Whatagraph team. Revoke it in Whatagraph at any time.
+
+## Operations
+
+| Resource | Operation | What it does |
+| --- | --- | --- |
+| Data | Query | Reads metrics of a source for a date range, split by dimensions. One item per row, or one summary item with totals and download links. |
+| Field | Get Many Metrics / Dimensions / Report Types | Lists the fields of a source and their ids. |
+| Source | Get / Get Many | Lists the sources you can read. |
+
+### Query
+
+- **Source**, **Metrics** and **Dimensions** load from your account. In an expression, use ids from the Field operations.
+- **Date Range** has presets (yesterday, last 7 days, last month and more) counted in the workflow's time zone, or a custom range.
+- **Filters** keep rows that meet conditions. Conditions with the same OR group match when any of them does.
+- Rows come back keyed by field name (or by id, in **Options > Keys**).
+- Most queries answer in one call. A slow platform can take longer; the node waits up to the timeout in **Options**.
+- **Query Summary** returns the totals and links to CSV and NDJSON files of every row, for results too large for items.
+
+Metrics such as reach or averages do not add up across rows or days. Use the totals of the query, not a sum of the rows. The API reference explains `period_total` for each metric.
+
+## Compatibility
+
+Tested with n8n 2.x.
+
+## Resources
+
+- [Pull API reference](https://api.whatagraph.com/pull-api)
+- [n8n community nodes](https://docs.n8n.io/integrations/community-nodes/)
