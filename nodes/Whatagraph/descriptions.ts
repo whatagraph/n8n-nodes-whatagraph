@@ -23,7 +23,7 @@ const reportTypeField = (resource: string, operation: string[]): INodeProperties
 	typeOptions: { loadOptionsMethod: 'getReportTypes', loadOptionsDependsOn: ['sourceId'] },
 	default: '',
 	description:
-		'Only some sources have report types, such as a GA4 property. Leave empty for the default. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
+		'Ad sources such as Google Ads or TikTok Ads have report types, and a query or field list needs one of them. Sources without report types, such as GA4, show only None. Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>.',
 	displayOptions: show(resource, operation),
 });
 

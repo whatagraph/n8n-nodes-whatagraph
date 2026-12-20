@@ -126,7 +126,10 @@ export class Whatagraph implements INodeType {
 					.sort((a, b) => a.name.localeCompare(b.name));
 			},
 			async getReportTypes(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				return [{ name: 'Default', value: '' }, ...(await sourceOptions.call(this, 'report-types'))];
+				// A source with report types needs one of them, so the list offers no empty choice there.
+				const reportTypes = await sourceOptions.call(this, 'report-types');
+
+				return reportTypes.length ? reportTypes : [{ name: 'None', value: '' }];
 			},
 			async getMetrics(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 				return sourceOptions.call(this, 'metrics');
