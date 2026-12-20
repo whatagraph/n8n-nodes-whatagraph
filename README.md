@@ -35,6 +35,19 @@ A token reads what you can see in your Whatagraph team. Revoke it in Whatagraph 
 
 Metrics such as reach or averages do not add up across rows or days. Use the totals of the query, not a sum of the rows. The API reference explains `period_total` for each metric.
 
+## Example workflows
+
+Import one in n8n with **Workflow menu > Import from File**, then pick your source and fields in each Whatagraph node.
+
+| Workflow | What it does |
+| --- | --- |
+| [Tour of the node](examples/01-tour-of-the-whatagraph-node.json) | Lists sources and fields, and queries a source by rows and as totals. |
+| [Ask your marketing data](examples/02-ask-your-marketing-data-ai-agent.json) | An AI agent that answers questions in chat, with Whatagraph as its tools. |
+| [Daily ad numbers to Google Sheets](examples/03-daily-ad-numbers-to-google-sheets.json) | Adds yesterday's numbers by campaign to a sheet every morning. |
+| [Weekly digest to Slack](examples/04-weekly-digest-to-slack.json) | Posts last week's totals against the week before every Monday. |
+| [Campaign spend alert](examples/05-spend-alert.json) | Warns in Slack when a campaign spent more than a limit yesterday. |
+| [AI-written weekly summary](examples/06-ai-weekly-summary-email.json) | Has a model summarize last week's numbers and emails it. |
+
 ## Compatibility
 
 Tested with n8n 3.6.8, installed as a community node.
