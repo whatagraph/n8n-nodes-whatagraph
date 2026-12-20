@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-whatagraph",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Read marketing data from Whatagraph in n8n: Google Ads, Meta, GA4, LinkedIn and every other source connected to Whatagraph.",
 	"license": "MIT",
 	"homepage": "https://api.whatagraph.com/pull-api",
