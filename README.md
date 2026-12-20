@@ -10,7 +10,7 @@ In n8n, open **Settings > Community nodes**, choose **Install**, and enter `n8n-
 
 ## Credentials
 
-1. In Whatagraph, open **Settings > API tokens** and create a token with the **Read sources** scope.
+1. In Whatagraph, open **Settings > API tokens** and create a token with **Read only** access.
 2. In n8n, add a **Whatagraph API** credential and paste the token. Leave the base URL as it is.
 
 A token reads what you can see in your Whatagraph team. Revoke it in Whatagraph at any time.
@@ -26,6 +26,7 @@ A token reads what you can see in your Whatagraph team. Revoke it in Whatagraph 
 ### Query
 
 - **Source**, **Metrics** and **Dimensions** load from your account. In an expression, use ids from the Field operations.
+- **Report Type**: ad sources such as Google Ads and TikTok Ads have report types (campaign, ad group, keyword and more), and a query needs one. Sources without report types, such as GA4, show only None.
 - **Date Range** has presets (yesterday, last 7 days, last month and more) counted in the workflow's time zone, or a custom range.
 - **Filters** keep rows that meet conditions. Conditions with the same OR group match when any of them does.
 - Rows come back keyed by field name (or by id, in **Options > Keys**).
@@ -36,7 +37,7 @@ Metrics such as reach or averages do not add up across rows or days. Use the tot
 
 ## Compatibility
 
-Tested with n8n 2.x.
+Tested with n8n 3.6.8, installed as a community node.
 
 ## Resources
 
